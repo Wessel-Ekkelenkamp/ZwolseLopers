@@ -27,8 +27,14 @@ export default function PrivacyPage() {
             </section>
 
             <section>
+              <h2 className="text-lg font-bold text-gray-900 mb-2">Bezoekersstatistieken</h2>
+              <p>We meten met Vercel Web Analytics hoe vaak onze pagina&apos;s worden bekeken, via welke website bezoekers binnenkomen en vanuit welk land en met welk soort apparaat en browser. Dit gebeurt zonder cookies en we kunnen je hiermee niet persoonlijk herkennen.</p>
+            </section>
+
+            <section>
               <h2 className="text-lg font-bold text-gray-900 mb-2">Jouw Gegevens</h2>
-              <p>We slaan alleen de gegevens op die je zelf invult: je e-mailadres (om in te loggen) en je gebruikersnaam. Je kunt je profiel op elk moment aanpassen of verwijderen.</p>
+              <p>We slaan alleen de gegevens op die je zelf invult: je e-mailadres (om in te loggen) en je gebruikersnaam. Wil je je gegevens laten aanpassen of verwijderen? Stuur ons dan een bericht via{' '}
+                <a href="https://www.instagram.com/zwolselopers/" target="_blank" rel="noopener noreferrer" className="font-bold text-[#2454a3] hover:text-[#1d4490] underline">Instagram</a>.</p>
             </section>
           </div>
         </div>
