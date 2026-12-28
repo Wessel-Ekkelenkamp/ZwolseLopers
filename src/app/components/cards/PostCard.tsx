@@ -34,22 +34,22 @@ export default function PostCard({ post, clickable = false }: PostCardProps) {
 
         {/* Left: image thumbnail (only on clickable/list view when image exists) */}
         {clickable && firstImage && (
-          <div className="w-44 md:w-56 flex-shrink-0 bg-gray-100 dark:bg-slate-800 relative overflow-hidden">
+          <div className="w-28 sm:w-44 md:w-56 flex-shrink-0 bg-gray-100 dark:bg-slate-800 relative overflow-hidden">
             <Image
               src={firstImage}
               alt={post.title}
               fill
-              sizes="(min-width: 768px) 224px, 176px"
+              sizes="(min-width: 768px) 224px, (min-width: 640px) 176px, 112px"
               className="object-cover group-hover:scale-105 transition-transform duration-300"
             />
           </div>
         )}
 
         {/* Right: content */}
-        <div className="flex-1 p-6 flex flex-col gap-3 min-w-0">
+        <div className="flex-1 p-4 sm:p-6 flex flex-col gap-3 min-w-0">
           {/* Title + date */}
-          <div className="flex items-start justify-between gap-3">
-            <h2 className={`text-lg font-bold text-gray-900 dark:text-slate-100 leading-snug ${clickable ? "group-hover:text-[#2454a3] dark:group-hover:text-blue-300 transition-colors" : ""}`}>
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-3">
+            <h2 className={`text-lg font-bold text-gray-900 dark:text-slate-100 leading-snug min-w-0 max-w-full break-words ${clickable ? "group-hover:text-[#2454a3] dark:group-hover:text-blue-300 transition-colors" : ""}`}>
               {post.title}
             </h2>
             <span className="text-xs font-bold text-orange-500 whitespace-nowrap flex-shrink-0 pt-0.5">
