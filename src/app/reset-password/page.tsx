@@ -80,33 +80,40 @@ export default function ResetPasswordPage() {
   }
 
   const inputClass =
-    "w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-400";
+    "w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400";
 
   return (
-    <div className="min-h-screen bg-blue-50 flex items-center justify-center px-4">
-      <div className="bg-white rounded-2xl shadow-lg border border-gray-100 w-full max-w-sm p-8">
+    <div className="min-h-screen bg-blue-50 dark:bg-slate-950 flex items-center justify-center px-4">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-gray-100 dark:border-slate-800 w-full max-w-sm p-8">
         <div className="flex justify-center mb-6">
           <Image
             src="/images/zwolselopers.svg"
             alt="Zwolse Lopers"
             width={120}
             height={48}
-            className="h-12 w-auto"
+            className="h-12 w-auto dark:hidden"
+          />
+          <Image
+            src="/images/zwolseloperslight.svg"
+            alt="Zwolse Lopers"
+            width={120}
+            height={48}
+            className="hidden h-12 w-auto dark:block"
           />
         </div>
 
-        <h1 className="text-xl font-bold text-gray-800 text-center mb-6">Nieuw wachtwoord instellen</h1>
+        <h1 className="text-xl font-bold text-gray-800 dark:text-slate-100 text-center mb-6">Nieuw wachtwoord instellen</h1>
 
         {status === "checking" && (
-          <p className="text-sm text-gray-500 text-center">Link controleren...</p>
+          <p className="text-sm text-gray-500 dark:text-slate-400 text-center">Link controleren...</p>
         )}
 
         {status === "invalid" && (
           <div className="space-y-4 text-center">
-            <p className="text-sm text-red-500">
+            <p className="text-sm text-red-500 dark:text-red-400">
               Deze link is ongeldig of verlopen. Vraag een nieuwe aan.
             </p>
-            <Link href="/admin" className="text-sm font-semibold text-[#2454a3] hover:underline">
+            <Link href="/admin" className="text-sm font-semibold text-[#2454a3] dark:text-blue-300 hover:underline">
               Naar inloggen
             </Link>
           </div>
@@ -114,9 +121,9 @@ export default function ResetPasswordPage() {
 
         {status === "ready" && (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <p className="text-sm text-gray-500 text-center">Voor {accountEmail}</p>
+            <p className="text-sm text-gray-500 dark:text-slate-400 text-center">Voor {accountEmail}</p>
             <div>
-              <label htmlFor="new-password" className="block text-xs font-semibold text-gray-600 mb-1">Nieuw wachtwoord</label>
+              <label htmlFor="new-password" className="block text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1">Nieuw wachtwoord</label>
               <input
                 id="new-password"
                 type="password"
@@ -128,7 +135,7 @@ export default function ResetPasswordPage() {
               />
             </div>
             <div>
-              <label htmlFor="confirm-password" className="block text-xs font-semibold text-gray-600 mb-1">Herhaal wachtwoord</label>
+              <label htmlFor="confirm-password" className="block text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1">Herhaal wachtwoord</label>
               <input
                 id="confirm-password"
                 type="password"
@@ -140,7 +147,7 @@ export default function ResetPasswordPage() {
               />
             </div>
 
-            {error && <p className="text-sm text-red-500 text-center">{error}</p>}
+            {error && <p className="text-sm text-red-500 dark:text-red-400 text-center">{error}</p>}
 
             <button
               type="submit"

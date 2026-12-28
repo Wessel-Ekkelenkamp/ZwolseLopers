@@ -29,12 +29,12 @@ export default function PostCard({ post, clickable = false }: PostCardProps) {
   });
 
   const cardContent = (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 border-l-4 border-l-orange-400 overflow-hidden mb-5 hover:shadow-md transition-shadow">
+    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 border-l-4 border-l-orange-400 dark:border-l-orange-400 overflow-hidden mb-5 hover:shadow-md transition-shadow">
       <div className="flex min-h-[160px]">
 
         {/* Left: image thumbnail (only on clickable/list view when image exists) */}
         {clickable && firstImage && (
-          <div className="w-44 md:w-56 flex-shrink-0 bg-gray-100 relative overflow-hidden">
+          <div className="w-44 md:w-56 flex-shrink-0 bg-gray-100 dark:bg-slate-800 relative overflow-hidden">
             <Image
               src={firstImage}
               alt={post.title}
@@ -49,7 +49,7 @@ export default function PostCard({ post, clickable = false }: PostCardProps) {
         <div className="flex-1 p-6 flex flex-col gap-3 min-w-0">
           {/* Title + date */}
           <div className="flex items-start justify-between gap-3">
-            <h2 className={`text-lg font-bold text-gray-900 leading-snug ${clickable ? "group-hover:text-[#2454a3] transition-colors" : ""}`}>
+            <h2 className={`text-lg font-bold text-gray-900 dark:text-slate-100 leading-snug ${clickable ? "group-hover:text-[#2454a3] dark:group-hover:text-blue-300 transition-colors" : ""}`}>
               {post.title}
             </h2>
             <span className="text-xs font-bold text-orange-500 whitespace-nowrap flex-shrink-0 pt-0.5">
@@ -61,16 +61,16 @@ export default function PostCard({ post, clickable = false }: PostCardProps) {
           {post.content && (
             <div className="relative overflow-hidden" style={{ maxHeight: '9rem' }}>
               <div
-                className="prose prose-sm max-w-none text-gray-500 [&_*]:text-gray-500"
+                className="prose prose-sm max-w-none text-gray-500 dark:text-slate-400 [&_*]:text-gray-500 dark:[&_*]:text-slate-400"
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
-              <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white to-transparent pointer-events-none" />
+              <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white dark:from-slate-900 to-transparent pointer-events-none" />
             </div>
           )}
 
           {/* Event detail row */}
           {post.event && (
-            <div className="flex flex-wrap gap-3 text-xs text-gray-500 mt-auto pt-2 border-t border-gray-50">
+            <div className="flex flex-wrap gap-3 text-xs text-gray-500 dark:text-slate-400 mt-auto pt-2 border-t border-gray-50 dark:border-slate-800">
               <span className="flex items-center gap-1">
                 <Calendar size={12} className="text-orange-400" />
                 {formatEventDate(post.event.event_date)}

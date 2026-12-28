@@ -93,53 +93,60 @@ export default function AdminLoginForm() {
   }
 
   return (
-    <div className="min-h-screen bg-blue-50 flex items-center justify-center px-4">
-      <div className="bg-white rounded-2xl shadow-lg border border-gray-100 w-full max-w-sm p-8">
+    <div className="min-h-screen bg-blue-50 dark:bg-slate-950 flex items-center justify-center px-4">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-gray-100 dark:border-slate-800 w-full max-w-sm p-8">
         <div className="flex justify-center mb-6">
           <Image
             src="/images/zwolselopers.svg"
             alt="Zwolse Lopers"
             width={120}
             height={48}
-            className="h-12 w-auto"
+            className="h-12 w-auto dark:hidden"
+          />
+          <Image
+            src="/images/zwolseloperslight.svg"
+            alt="Zwolse Lopers"
+            width={120}
+            height={48}
+            className="hidden h-12 w-auto dark:block"
           />
         </div>
 
-        <h1 className="text-xl font-bold text-gray-800 text-center mb-1">
+        <h1 className="text-xl font-bold text-gray-800 dark:text-slate-100 text-center mb-1">
           {mode === "login" ? "Admin inloggen" : mode === "register" ? "Account aanmaken" : "Wachtwoord vergeten"}
         </h1>
-        <p className="text-sm text-gray-400 text-center mb-6">Alleen voor beheerders</p>
+        <p className="text-sm text-gray-400 dark:text-slate-400 text-center mb-6">Alleen voor beheerders</p>
 
         {mode === "login" ? (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">E-mailadres</label>
+              <label className="block text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1">E-mailadres</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 placeholder="admin@voorbeeld.nl"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">Wachtwoord</label>
+              <label className="block text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1">Wachtwoord</label>
               <input
                 type="password"
                 required
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 placeholder="••••••••"
               />
             </div>
 
             {error && (
-              <p className="text-sm text-red-500 text-center">{error}</p>
+              <p className="text-sm text-red-500 dark:text-red-400 text-center">{error}</p>
             )}
             {message && (
-              <p className="text-sm text-green-600 text-center">{message}</p>
+              <p className="text-sm text-green-600 dark:text-green-400 text-center">{message}</p>
             )}
 
             <button
@@ -158,7 +165,7 @@ export default function AdminLoginForm() {
                 setError(null);
                 setMessage(null);
               }}
-              className="w-full text-center text-xs text-gray-500 hover:text-[#2454a3]"
+              className="w-full text-center text-xs text-gray-500 dark:text-slate-400 hover:text-[#2454a3] dark:hover:text-blue-300"
             >
               Wachtwoord vergeten?
             </button>
@@ -166,7 +173,7 @@ export default function AdminLoginForm() {
         ) : mode === "register" ? (
           <form onSubmit={handleRegister} className="space-y-4">
             <div>
-              <label htmlFor="register-username" className="block text-xs font-semibold text-gray-600 mb-1">Gebruikersnaam</label>
+              <label htmlFor="register-username" className="block text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1">Gebruikersnaam</label>
               <input
                 id="register-username"
                 required
@@ -176,22 +183,22 @@ export default function AdminLoginForm() {
                 title="3 tot 16 tekens: letters, cijfers of _"
                 value={username}
                 onChange={e => setUsername(e.target.value)}
-                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
               />
             </div>
             <div>
-              <label htmlFor="register-email" className="block text-xs font-semibold text-gray-600 mb-1">E-mailadres</label>
+              <label htmlFor="register-email" className="block text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1">E-mailadres</label>
               <input
                 id="register-email"
                 required
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
               />
             </div>
             <div>
-              <label htmlFor="register-password" className="block text-xs font-semibold text-gray-600 mb-1">Wachtwoord</label>
+              <label htmlFor="register-password" className="block text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1">Wachtwoord</label>
               <input
                 id="register-password"
                 required
@@ -199,12 +206,12 @@ export default function AdminLoginForm() {
                 autoComplete="new-password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
               />
             </div>
 
             {error && (
-              <p className="text-sm text-red-500 text-center">{error}</p>
+              <p className="text-sm text-red-500 dark:text-red-400 text-center">{error}</p>
             )}
 
             <button
@@ -219,23 +226,23 @@ export default function AdminLoginForm() {
         ) : (
           <form onSubmit={handleForgotPassword} className="space-y-4">
             <div>
-              <label htmlFor="reset-email" className="block text-xs font-semibold text-gray-600 mb-1">E-mailadres</label>
+              <label htmlFor="reset-email" className="block text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1">E-mailadres</label>
               <input
                 id="reset-email"
                 type="email"
                 required
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-gray-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 placeholder="admin@voorbeeld.nl"
               />
             </div>
 
             {error && (
-              <p className="text-sm text-red-500 text-center">{error}</p>
+              <p className="text-sm text-red-500 dark:text-red-400 text-center">{error}</p>
             )}
             {message && (
-              <p className="text-sm text-green-600 text-center">{message}</p>
+              <p className="text-sm text-green-600 dark:text-green-400 text-center">{message}</p>
             )}
 
             <button
@@ -256,7 +263,7 @@ export default function AdminLoginForm() {
             setError(null);
             setMessage(null);
           }}
-          className="w-full text-center text-xs text-gray-500 hover:text-[#2454a3] mt-4"
+          className="w-full text-center text-xs text-gray-500 dark:text-slate-400 hover:text-[#2454a3] dark:hover:text-blue-300 mt-4"
         >
           {mode === "login" ? "Nog geen account? Registreer je hier" : "Terug naar inloggen"}
         </button>

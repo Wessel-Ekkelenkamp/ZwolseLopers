@@ -46,13 +46,13 @@ export default async function TimelinePage({
   }));
 
   return (
-    <div className="min-h-screen bg-[#f8fafc]">
+    <div className="min-h-screen bg-[#f8fafc] dark:bg-slate-950">
       <Header />
       <div className="max-w-4xl mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold text-gray-800 mb-6">Alle berichten</h1>
+        <h1 className="text-3xl font-bold text-gray-800 dark:text-slate-100 mb-6">Alle berichten</h1>
 
         {posts.length === 0 ? (
-          <p className="text-center text-gray-500">Nog geen posts</p>
+          <p className="text-center text-gray-500 dark:text-slate-400">Nog geen posts</p>
         ) : (
           <div className="space-y-2">
             {posts.map((post) => (
@@ -68,13 +68,13 @@ export default async function TimelinePage({
               aria-disabled={page <= 1}
               className={`px-4 py-2 rounded-lg text-sm font-medium border ${
                 page <= 1
-                  ? "pointer-events-none opacity-40 border-gray-200 text-gray-400"
-                  : "border-gray-300 text-gray-700 hover:bg-gray-100"
+                  ? "pointer-events-none opacity-40 border-gray-200 dark:border-slate-700 text-gray-400 dark:text-slate-400"
+                  : "border-gray-300 dark:border-slate-700 text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800"
               }`}
             >
               Vorige
             </Link>
-            <span className="text-sm text-gray-500">
+            <span className="text-sm text-gray-500 dark:text-slate-400">
               Pagina {page} van {totalPages}
             </span>
             <Link
@@ -82,8 +82,8 @@ export default async function TimelinePage({
               aria-disabled={page >= totalPages}
               className={`px-4 py-2 rounded-lg text-sm font-medium border ${
                 page >= totalPages
-                  ? "pointer-events-none opacity-40 border-gray-200 text-gray-400"
-                  : "border-gray-300 text-gray-700 hover:bg-gray-100"
+                  ? "pointer-events-none opacity-40 border-gray-200 dark:border-slate-700 text-gray-400 dark:text-slate-400"
+                  : "border-gray-300 dark:border-slate-700 text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800"
               }`}
             >
               Volgende

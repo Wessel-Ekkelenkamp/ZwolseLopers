@@ -45,7 +45,7 @@ export default async function PostDetailPage({ params }: { params: Promise<{ id:
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-gray-50 dark:bg-slate-950 flex flex-col font-sans">
       <Header />
 
       <main className="flex-grow max-w-4xl mx-auto w-full p-4 md:p-8">
@@ -63,26 +63,26 @@ export default async function PostDetailPage({ params }: { params: Promise<{ id:
                 { label: 'Locatie', val: event.location },
                 { label: 'Afstand', val: event.distance ? `${event.distance} km` : '—' },
               ].map((stat, i) => (
-                <div key={i} className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
-                  <p className="text-[10px] uppercase font-black text-gray-400 tracking-widest mb-1">{stat.label}</p>
-                  <p className="text-base font-black text-gray-800 leading-snug">{stat.val}</p>
+                <div key={i} className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-gray-100 dark:border-slate-800 shadow-sm">
+                  <p className="text-[10px] uppercase font-black text-gray-400 dark:text-slate-400 tracking-widest mb-1">{stat.label}</p>
+                  <p className="text-base font-black text-gray-800 dark:text-slate-100 leading-snug">{stat.val}</p>
                 </div>
               ))}
             </div>
           )}
 
           {/* Main post card */}
-          <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden">
             <div className="p-6 md:p-8">
               <header className="mb-6">
-                <h1 className="text-4xl font-black text-slate-800 mb-2 leading-tight">
+                <h1 className="text-4xl font-black text-slate-800 dark:text-slate-100 mb-2 leading-tight">
                   {post.title}
                 </h1>
                 {/* No author once their account has been deleted */}
                 {post.profiles && (
-                  <div className="flex items-center gap-2 text-slate-500">
+                  <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
                     <span className="text-sm">Gepost door</span>
-                    <span className="font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-lg text-sm">
+                    <span className="font-bold text-blue-600 dark:text-blue-300 bg-blue-50 dark:bg-blue-950 px-2 py-0.5 rounded-lg text-sm">
                       @{post.profiles.username}
                     </span>
                   </div>
@@ -90,12 +90,12 @@ export default async function PostDetailPage({ params }: { params: Promise<{ id:
               </header>
 
               <div
-                className="prose prose-slate max-w-none text-slate-700 leading-relaxed mb-8"
+                className="prose prose-slate max-w-none text-slate-700 dark:text-slate-200 dark:[&_a]:text-blue-300 leading-relaxed mb-8"
                 dangerouslySetInnerHTML={{ __html: sanitizedContent }}
               />
 
               {imageUrls.length > 0 && (
-                <div className="rounded-2xl overflow-hidden shadow-inner bg-gray-50 p-2">
+                <div className="rounded-2xl overflow-hidden shadow-inner bg-gray-50 dark:bg-slate-950 p-2">
                   <ImageCarousel images={imageUrls} />
                 </div>
               )}

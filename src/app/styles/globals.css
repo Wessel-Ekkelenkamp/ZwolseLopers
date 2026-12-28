@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* Light colours only: every page is designed on light backgrounds. */
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -11,6 +10,15 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+/* Dark mode follows the device setting. Pages set their own text colours with dark: classes;
+   --foreground stays dark because the admin screens are always light. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #020617;
+    color-scheme: dark;
+  }
 }
 
 body {

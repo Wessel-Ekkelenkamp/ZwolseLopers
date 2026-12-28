@@ -19,8 +19,8 @@ export default async function AdminPage() {
 
   if (!profile || profile.role !== DB.ROLES.ADMIN) {
     return (
-      <div className="min-h-screen bg-blue-50 flex items-center justify-center">
-        <p className="text-gray-600 font-semibold">Geen toegang.</p>
+      <div className="min-h-screen bg-blue-50 dark:bg-slate-950 flex items-center justify-center">
+        <p className="text-gray-600 dark:text-slate-300 font-semibold">Geen toegang.</p>
       </div>
     );
   }

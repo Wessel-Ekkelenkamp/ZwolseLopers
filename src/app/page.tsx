@@ -55,7 +55,7 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f0f4fb] flex flex-col">
+    <div className="min-h-screen bg-[#f0f4fb] dark:bg-slate-950 flex flex-col">
 
       {/* HERO */}
       <section className="w-full overflow-hidden" style={{ backgroundColor: '#2454a3' }}>
@@ -88,10 +88,10 @@ export default async function HomePage() {
 
           {/* LEFT: Post cards — stacked flush */}
           <div className="flex-1 min-w-0">
-            <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-4">Laatste berichten</h2>
+            <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-400 mb-4">Laatste berichten</h2>
 
             {recentPosts.length === 0 ? (
-              <p className="text-gray-400 text-sm">Nog geen berichten geplaatst.</p>
+              <p className="text-gray-400 dark:text-slate-400 text-sm">Nog geen berichten geplaatst.</p>
             ) : (
               <div className="space-y-0">
                 {recentPosts.map((post) => (
@@ -104,7 +104,7 @@ export default async function HomePage() {
               <div className="mt-4">
                 <Link
                   href="/timeline"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-[#2454a3] hover:text-[#1d4490] transition"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#2454a3] dark:text-blue-300 hover:text-[#1d4490] dark:hover:text-blue-200 transition"
                 >
                   Bekijk alle posts <ArrowRight size={14} />
                 </Link>
@@ -119,26 +119,26 @@ export default async function HomePage() {
               {/* Volgend Event card */}
               {nextEvent && nextEvent.event && (
                 <div>
-                  <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-4">Volgend Event</h2>
-                  <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="px-5 py-4 border-b border-gray-50 text-center">
-                      <span className="font-bold text-gray-900 text-sm">{nextEvent.title}</span>
+                  <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-400 mb-4">Volgend Event</h2>
+                  <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden">
+                    <div className="px-5 py-4 border-b border-gray-50 dark:border-slate-800 text-center">
+                      <span className="font-bold text-gray-900 dark:text-slate-100 text-sm">{nextEvent.title}</span>
                     </div>
                     <div className="p-5 space-y-3">
-                      <div className="flex items-center gap-2 text-sm text-gray-700">
+                      <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
                         <Calendar size={15} className="text-orange-400 flex-shrink-0" />
                         <span>{formatEventDate(nextEvent.event.event_date)}</span>
                       </div>
-                      <div className="flex items-center gap-2 text-sm text-gray-700">
+                      <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
                         <Clock size={15} className="text-orange-400 flex-shrink-0" />
                         <span>{nextEvent.event.event_time?.slice(0, 5)}</span>
                       </div>
-                      <div className="flex items-center gap-2 text-sm text-gray-700">
+                      <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
                         <MapPin size={15} className="text-orange-400 flex-shrink-0" />
                         <span>{nextEvent.event.location}</span>
                       </div>
                       {nextEvent.event.distance && (
-                        <div className="flex items-center gap-2 text-sm text-gray-700">
+                        <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
                           <Ruler size={15} className="text-orange-400 flex-shrink-0" />
                           <span>{nextEvent.event.distance} km</span>
                         </div>
@@ -158,9 +158,9 @@ export default async function HomePage() {
 
               {/* Over de club */}
               <div>
-                <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-4">Over de club</h2>
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                  <div className="w-full aspect-[4/3] bg-gray-100 relative overflow-hidden">
+                <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 dark:text-slate-400 mb-4">Over de club</h2>
+                <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden">
+                  <div className="w-full aspect-[4/3] bg-gray-100 dark:bg-slate-800 relative overflow-hidden">
                     <Image
                       src="/images/zwolselopersfrontpage.jpg"
                       alt="ZwolseLopers groepsfoto"
@@ -170,37 +170,37 @@ export default async function HomePage() {
                     />
                   </div>
                   <div className="p-6">
-                    <h3 className="font-black text-gray-900 text-lg italic mb-3">Welkom bij de Zwolselopers!</h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
+                    <h3 className="font-black text-gray-900 dark:text-slate-100 text-lg italic mb-3">Welkom bij de Zwolselopers!</h3>
+                    <p className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
                       Hou je van hardlopen én gezelligheid? Dan ben je bij de Zwolselopers aan het juiste adres.
                     </p>
-                    <p className="text-sm text-gray-600 leading-relaxed mt-3">
+                    <p className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mt-3">
                       Wij organiseren ieder weekend een gezamenlijke duurloop: de ene week op zaterdag, de andere week op zondag. Want een lange duurloop is niet alleen goed voor je conditie, maar wordt nóg leuker als je hem samen loopt.
                     </p>
-                    <p className="text-sm text-gray-600 leading-relaxed mt-3">
+                    <p className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mt-3">
                       Om ervoor te zorgen dat iedereen prettig kan meelopen, lopen we momenteel in twee groepen:
                     </p>
                     <ul className="list-disc pl-6">
-                      <li className="text-sm text-gray-600 leading-relaxed mt-3">
+                      <li className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mt-3">
                        Groep A: richttempo 5:00 - 5:30 min/km
                       </li>
-                      <li className="text-sm text-gray-600 leading-relaxed mt-3">
+                      <li className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mt-3">
                         Groep B: richttempo 5:30 - 6:00 min/km
                       </li>
                     </ul>
-                    <p className="text-sm text-gray-600 leading-relaxed mt-3">
+                    <p className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mt-3">
                       Naast onze wekelijkse duurlopen organiseren we regelmatig gezellige evenementen. Het absolute hoogtepunt is Rondje Zwolle de Marathon: een unieke marathon rondom onze prachtige stad, georganiseerd voor en door hardlopers.
                     </p>
-                    <p className="text-sm text-gray-600 leading-relaxed mt-3">
+                    <p className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mt-3">
                       Of je nu traint voor een halve marathon of een hele marathon, of gewoon graag samen loopt: bij de Zwolselopers is iedereen welkom. Trek je hardloopschoenen aan en loop een keer met ons mee!
                     </p>
-                    <p className="text-sm text-gray-600 leading-relaxed mt-3">
+                    <p className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mt-3">
                       Benieuwd naar de volgende activiteit? Volg ons op{' '}
                       <a
                         href="https://www.instagram.com/zwolselopers/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-bold text-[#2454a3] hover:text-[#1d4490] underline"
+                        className="font-bold text-[#2454a3] dark:text-blue-300 hover:text-[#1d4490] dark:hover:text-blue-200 underline"
                       >
                         Instagram
                       </a>{' '}
@@ -209,7 +209,7 @@ export default async function HomePage() {
                         href="https://www.strava.com/clubs/1344253"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-bold text-[#2454a3] hover:text-[#1d4490] underline"
+                        className="font-bold text-[#2454a3] dark:text-blue-300 hover:text-[#1d4490] dark:hover:text-blue-200 underline"
                       >
                         Strava
                       </a>{' '}
@@ -218,7 +218,7 @@ export default async function HomePage() {
                         href="https://chat.whatsapp.com/EtW74mWb5MTIBTbE7s1fxV"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-bold text-[#2454a3] hover:text-[#1d4490] underline"
+                        className="font-bold text-[#2454a3] dark:text-blue-300 hover:text-[#1d4490] dark:hover:text-blue-200 underline"
                       >
                         WhatsApp groep
                       </a>

@@ -10,7 +10,7 @@ type ImageCarouselProps = {
 export default function ImageCarousel({ images }: ImageCarouselProps) {
   if (images.length === 1) {
     return (
-      <div className="relative w-full aspect-[4/3] max-h-[550px] bg-slate-50 rounded-xl overflow-hidden border border-gray-100">
+      <div className="relative w-full aspect-[4/3] max-h-[550px] bg-slate-50 dark:bg-slate-800 rounded-xl overflow-hidden border border-gray-100 dark:border-slate-800">
         <Image
           src={images[0]}
           alt="Post image"
@@ -27,7 +27,7 @@ export default function ImageCarousel({ images }: ImageCarouselProps) {
       {images.map((img, idx) => (
         <div
           key={idx}
-          className="relative flex-shrink-0 w-[90%] md:w-[350px] aspect-[4/3] max-h-[450px] snap-center bg-slate-50 rounded-xl overflow-hidden border border-gray-100"
+          className="relative flex-shrink-0 w-[90%] md:w-[350px] aspect-[4/3] max-h-[450px] snap-center bg-slate-50 dark:bg-slate-800 rounded-xl overflow-hidden border border-gray-100 dark:border-slate-800"
         >
           <Image
             src={img}

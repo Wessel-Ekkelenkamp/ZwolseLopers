@@ -90,7 +90,7 @@ export default function EditPostModal({ post, onClose }: { post: any; onClose: (
 
   return (
     <>
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
+      <div className="scheme-light fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
         <div className="bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
 
           <div className="p-8 border-b border-slate-50 flex justify-between items-center bg-white">

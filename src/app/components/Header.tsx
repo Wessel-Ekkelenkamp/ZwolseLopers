@@ -63,12 +63,12 @@ const Header: React.FC = () => {
         </button>
 
         {menuOpen && (
-          <div className="absolute top-full right-0 mt-2 w-48 bg-white rounded-2xl shadow-xl border border-blue-50 py-2 overflow-hidden animate-in fade-in zoom-in duration-200">
-            <Link href="/" onClick={() => setMenuOpen(false)} className="block px-4 py-3 text-sm font-bold text-gray-700 hover:bg-blue-50 transition-colors">Home</Link>
-            <Link href="/timeline" onClick={() => setMenuOpen(false)} className="block px-4 py-3 text-sm font-bold text-gray-700 hover:bg-blue-50 transition-colors">Alle berichten</Link>
-            <Link href="/privacy" onClick={() => setMenuOpen(false)} className="block px-4 py-3 text-[10px] uppercase tracking-widest text-gray-400 hover:bg-red-50 hover:text-red-500 transition-colors border-t border-gray-50 mt-1">Privacy & Cookies</Link>
+          <div className="absolute top-full right-0 mt-2 w-48 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-blue-50 dark:border-slate-800 py-2 overflow-hidden animate-in fade-in zoom-in duration-200">
+            <Link href="/" onClick={() => setMenuOpen(false)} className="block px-4 py-3 text-sm font-bold text-gray-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors">Home</Link>
+            <Link href="/timeline" onClick={() => setMenuOpen(false)} className="block px-4 py-3 text-sm font-bold text-gray-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors">Alle berichten</Link>
+            <Link href="/privacy" onClick={() => setMenuOpen(false)} className="block px-4 py-3 text-[10px] uppercase tracking-widest text-gray-400 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-slate-800 hover:text-red-500 transition-colors border-t border-gray-50 dark:border-slate-800 mt-1">Privacy & Cookies</Link>
             {user && (
-              <button type="button" onClick={handleLogout} className="w-full flex items-center gap-2 px-4 py-3 text-sm font-bold text-gray-700 hover:bg-blue-50 transition-colors border-t border-gray-50">
+              <button type="button" onClick={handleLogout} className="w-full flex items-center gap-2 px-4 py-3 text-sm font-bold text-gray-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors border-t border-gray-50 dark:border-slate-800">
                 <LogOut size={16} /> Uitloggen
               </button>
             )}
