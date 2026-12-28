@@ -5,7 +5,7 @@ import { createServerSupabase } from "@/lib/supabase-server";
 import { DB } from "@/lib/db";
 import ImageCarousel from "../../components/cards/ImageCarousel";
 import AdminActions from "../../components/buttons/AdminActions";
-import sanitizeHtml from "sanitize-html";
+import { sanitizePost } from "@/lib/sanitize";
 
 export default async function PostDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -19,10 +19,11 @@ export default async function PostDetailPage({ params }: { params: Promise<{ id:
       .select(`
         *,
         profiles!posts_author_id_fkey(username, avatar_url),
-        post_images(id, image_url),
+        post_images(id, image_url, display_order),
         event:events(*)
       `)
       .eq('id', id)
+      .order('display_order', { referencedTable: 'post_images' })
       .single(),
     user
       ? supabase.from(DB.TABLES.PROFILES).select('role').eq('id', user.id).single()
@@ -35,23 +36,7 @@ export default async function PostDetailPage({ params }: { params: Promise<{ id:
   const event = Array.isArray(post.event) ? post.event[0] ?? null : post.event ?? null;
   const imageUrls = post?.post_images?.map((img: any) => img.image_url) || [];
 
-  const sanitizedContent = sanitizeHtml(post.content || "", {
-    allowedTags: [
-      "h1", "h2", "h3", "h4", "h5", "h6",
-      "p", "strong", "em", "s", "code", "pre", "blockquote",
-      "ul", "ol", "li",
-      "a", "img", "figure", "figcaption",
-      "br", "hr", "div", "span",
-    ],
-    allowedAttributes: {
-      a: ["href", "target", "rel", "class"],
-      img: ["src", "alt", "width", "height", "class"],
-      "*": ["class"],
-    },
-    transformTags: {
-      a: sanitizeHtml.simpleTransform("a", { rel: "noopener noreferrer" }),
-    },
-  });
+  const sanitizedContent = sanitizePost(post.content);
 
   function formatEventDate(dateStr: string) {
     return new Date(dateStr).toLocaleDateString('nl-NL', {
@@ -93,12 +78,15 @@ export default async function PostDetailPage({ params }: { params: Promise<{ id:
                 <h1 className="text-4xl font-black text-slate-800 mb-2 leading-tight">
                   {post.title}
                 </h1>
-                <div className="flex items-center gap-2 text-slate-500">
-                  <span className="text-sm">Gepost door</span>
-                  <span className="font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-lg text-sm">
-                    @{post.profiles?.username}
-                  </span>
-                </div>
+                {/* No author once their account has been deleted */}
+                {post.profiles && (
+                  <div className="flex items-center gap-2 text-slate-500">
+                    <span className="text-sm">Gepost door</span>
+                    <span className="font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-lg text-sm">
+                      @{post.profiles.username}
+                    </span>
+                  </div>
+                )}
               </header>
 
               <div

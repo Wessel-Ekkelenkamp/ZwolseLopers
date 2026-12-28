@@ -6,6 +6,7 @@ import { X, Save, Trash2, Calendar, Clock, MapPin, Ruler, ImageIcon, Plus } from
 import { updatePost, deletePost } from '@/lib/posts';
 import { useRouter } from 'next/navigation';
 import MediaLibrary from '../admin/MediaLibrary';
+import RichTextEditor from '../admin/RTEinputfield';
 
 export default function EditPostModal({ post, onClose }: { post: any; onClose: () => void }) {
   const router = useRouter();
@@ -27,6 +28,15 @@ export default function EditPostModal({ post, onClose }: { post: any; onClose: (
   const [isMediaLibraryOpen, setIsMediaLibraryOpen] = useState(false);
 
   const handleSave = async () => {
+    if (!title.trim() || !content.trim()) {
+      alert("Titel en beschrijving zijn verplicht.");
+      return;
+    }
+    if (post.type === 'event' && (!eventDate || !eventTime || !location.trim())) {
+      alert("Datum, tijdstip en locatie zijn verplicht voor een event.");
+      return;
+    }
+
     setLoading(true);
     try {
       await updatePost(post.id, {
@@ -40,6 +50,7 @@ export default function EditPostModal({ post, onClose }: { post: any; onClose: (
         } : null,
         imagesToDelete,
         imagesToAdd,
+        firstNewImageOrder: Math.max(-1, ...currentImages.map((img: { display_order?: number | null }) => img.display_order ?? -1)) + 1,
       });
       router.refresh();
       onClose();
@@ -102,8 +113,7 @@ export default function EditPostModal({ post, onClose }: { post: any; onClose: (
               </div>
               <div>
                 <label className={labelStyle}>Beschrijving</label>
-                <textarea rows={4} value={content} onChange={(e) => setContent(e.target.value)}
-                  placeholder="Schrijf hier je bericht..." className={`${inputStyle} resize-none`} />
+                <RichTextEditor content={content} onChange={setContent} />
               </div>
             </div>
 

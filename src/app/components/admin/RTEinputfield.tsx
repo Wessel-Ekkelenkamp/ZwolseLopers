@@ -4,7 +4,7 @@ import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
 import { Bold, Italic, Link as LinkIcon, List} from 'lucide-react';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import HyperLinkModal from './HyperlinkModal';
 
 interface Props {
@@ -17,7 +17,7 @@ export default function RichTextEditor({ content, onChange, placeholder }: Props
 const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
   const editor = useEditor({
     extensions: [
-      StarterKit,
+      StarterKit.configure({ link: false }), // configured separately below
       Link.configure({
         openOnClick: false,
         HTMLAttributes: { class: 'text-indigo-600 underline cursor-pointer' },
@@ -26,7 +26,7 @@ const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
     content: content,
     immediatelyRender: false,
     onUpdate: ({ editor }) => {
-      onChange(editor.getHTML());
+      onChange(editor.isEmpty ? '' : editor.getHTML());
     },
     editorProps: {
       attributes: {
@@ -37,9 +37,17 @@ const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
     },
   });
 
+  // Tiptap only reads `content` once, so apply changes made outside the editor (e.g. Reset).
+  useEffect(() => {
+    if (!editor) return;
+    const current = editor.isEmpty ? '' : editor.getHTML();
+    if (content !== current) editor.commands.setContent(content, { emitUpdate: false });
+  }, [content, editor]);
+
   if (!editor) return null;
 
-  const handleLinkConfirm = (url: string, text?: string) => {
+  const handleLinkConfirm = (rawUrl: string, text?: string) => {
+  const url = rawUrl.trim();
   if (url === "") {
     editor.chain().focus().extendMarkRange("link").unsetLink().run();
   } else {
@@ -49,7 +57,7 @@ const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
     }
 
     if (text && editor.state.selection.empty) {
-      editor.chain().focus().insertContent(`<a href="${finalUrl}">${text}</a>`).run();
+      editor.chain().focus().insertContent({ type: 'text', text, marks: [{ type: 'link', attrs: { href: finalUrl } }] }).run();
     } else {
       editor.chain().focus().extendMarkRange("link").setLink({ href: finalUrl }).run();
     }

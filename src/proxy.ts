@@ -31,11 +31,17 @@ export async function proxy(request: NextRequest) {
     });
   }
 
-  if (!request.nextUrl.pathname.startsWith('/admin')) {
+  // Server components can't save refreshed cookies, so refresh the session here on every
+  // page. Visitors without a login cookie skip the extra request.
+  const hasSession = request.cookies
+    .getAll()
+    .some(({ name }) => /^sb-.+-auth-token(\.\d+)?$/.test(name));
+
+  if (bucket !== 'page' || !hasSession) {
     return NextResponse.next();
   }
 
-  const response = NextResponse.next();
+  let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -47,6 +53,7 @@ export async function proxy(request: NextRequest) {
         },
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+          response = NextResponse.next({ request }); // pass the new cookies on to the page
           cookiesToSet.forEach(({ name, value, options }) =>
             response.cookies.set(name, value, options)
           );
@@ -57,7 +64,7 @@ export async function proxy(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser();
 
-  if (!user) {
+  if (!user || !request.nextUrl.pathname.startsWith('/admin')) {
     return response; // unauthenticated users see the login form on /admin
   }
 
@@ -68,7 +75,9 @@ export async function proxy(request: NextRequest) {
     .single();
 
   if (!profile || profile.role !== DB.ROLES.ADMIN) {
-    return NextResponse.redirect(new URL('/', request.url));
+    const redirect = NextResponse.redirect(new URL('/', request.url));
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+    return redirect;
   }
 
   return response;

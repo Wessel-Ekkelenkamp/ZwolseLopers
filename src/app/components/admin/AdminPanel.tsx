@@ -9,6 +9,7 @@ import { Library, Plus, X, UploadCloud, CalendarDays, Info } from "lucide-react"
 import { useUser } from "../../hooks/useUser";
 import { useRouter } from "next/navigation";
 import { storageService } from "@/lib/storage";
+import { discardPost } from "@/lib/posts";
 import MediaLibrary from "./MediaLibrary";
 import RichTextEditor from "./RTEinputfield";
 
@@ -91,6 +92,7 @@ export default function AdminPanel() {
     if (!user) { setError("Je moet ingelogd zijn!"); return; }
 
     setLoading(true);
+    let incompletePostId: string | null = null;
 
     try {
       let newUploadedUrls: string[] = [];
@@ -112,6 +114,7 @@ export default function AdminPanel() {
         .single();
 
       if (postError) throw postError;
+      incompletePostId = post.id;
 
       if (isEvent) {
         const { error: eventError } = await supabase
@@ -136,6 +139,7 @@ export default function AdminPanel() {
         if (imgError) throw imgError;
       }
 
+      incompletePostId = null;
       setSuccess("Succes! Je wordt nu doorgestuurd...");
       const newPostId = post.id;
       resetForm();
@@ -143,6 +147,7 @@ export default function AdminPanel() {
 
     } catch (err: any) {
       console.error(err);
+      if (incompletePostId) await discardPost(incompletePostId);
       setError(err.message || "Fout bij het aanmaken van de post");
     } finally {
       setLoading(false);

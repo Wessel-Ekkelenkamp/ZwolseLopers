@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createServerSupabase } from "@/lib/supabase-server";
 import { DB } from "@/lib/db";
+import { sanitizePostPreview } from "@/lib/sanitize";
 import PostCard from "../components/cards/PostCard";
 import { Post } from "@/src/app/types/post";
 import Header from "../components/Header";
@@ -29,6 +30,7 @@ export default async function TimelinePage({
       event:events(*)
     `, { count: 'exact' })
     .order('created_at', { ascending: false })
+    .order('display_order', { referencedTable: 'images' })
     .range(from, to);
 
   if (error) {
@@ -39,6 +41,7 @@ export default async function TimelinePage({
 
   const posts: Post[] = (data || []).map((p: any) => ({
     ...p,
+    content: sanitizePostPreview(p.content),
     event: Array.isArray(p.event) ? p.event[0] || null : p.event || null,
   }));
 

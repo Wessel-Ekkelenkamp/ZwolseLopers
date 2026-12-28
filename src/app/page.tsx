@@ -1,5 +1,6 @@
 import { createServerSupabase } from "@/lib/supabase-server";
 import { DB } from "@/lib/db";
+import { sanitizePostPreview } from "@/lib/sanitize";
 import Footer from "./components/Footer";
 import PostCard from "./components/cards/PostCard";
 import { Post } from "@/src/app/types/post";
@@ -18,19 +19,21 @@ export default async function HomePage() {
       .from(DB.TABLES.POSTS)
       .select(`*, images:post_images(image_url), event:events(*)`)
       .order('created_at', { ascending: false })
+      .order('display_order', { referencedTable: 'images' })
       .limit(5),
     supabase
       .from(DB.TABLES.POSTS)
       .select(`id, title, event:events!inner(id, event_date, event_time, location, distance)`)
       .eq('type', 'event')
       .filter('events.event_date', 'gte', today)
-      .order('event_date', { ascending: true, referencedTable: 'events' })
+      .order('event(event_date)', { ascending: true })
       .limit(1)
       .maybeSingle(),
   ]);
 
   const recentPosts: Post[] = (recentData || []).map((p: any) => ({
     ...p,
+    content: sanitizePostPreview(p.content),
     event: Array.isArray(p.event) ? p.event[0] || null : p.event || null,
   }));
 

@@ -74,7 +74,7 @@ export default function HyperLinkModal({ isOpen, onClose, onConfirm, initialUrl 
           </button>
           <button
             onClick={() => onConfirm(url, text)}
-            disabled={!url}
+            disabled={!url.trim() && !initialUrl}
             className="flex-1 py-3 px-4 bg-[#2454a3] text-white rounded-xl font-bold hover:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-blue-900/10 transition-all"
           >
             Bevestigen

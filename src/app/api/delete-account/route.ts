@@ -36,17 +36,7 @@ export async function DELETE() {
 
   const userId = user.id;
 
-  const { data: userPosts } = await admin
-    .from(DB.TABLES.POSTS)
-    .select('id')
-    .eq('author_id', userId);
-  const userPostIds = userPosts?.map(p => p.id) ?? [];
-
-  if (userPostIds.length > 0) {
-    await admin.from(DB.TABLES.POST_IMAGES).delete().in('post_id', userPostIds);
-    await admin.from(DB.TABLES.EVENTS).delete().in('id', userPostIds);
-    await admin.from(DB.TABLES.POSTS).delete().in('id', userPostIds);
-  }
+  // Posts stay online: the database sets their author_id to null (on delete set null).
 
   await admin.storage
     .from(DB.BUCKETS.AVATARS)

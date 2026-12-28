@@ -1,15 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { supabase } from "@/lib/supabase";
-import { DB } from "@/lib/db";
+import { sendPasswordResetEmail, supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { LogIn, UserPlus } from "lucide-react";
+import { LogIn, Mail, UserPlus } from "lucide-react";
 
 export default function AdminLoginForm() {
   const router = useRouter();
-  const [mode, setMode] = useState<"login" | "register">("login");
+  const [mode, setMode] = useState<"login" | "register" | "forgot">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
@@ -25,7 +24,11 @@ export default function AdminLoginForm() {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
 
     if (error) {
-      setError("Ongeldige inloggegevens.");
+      setError(
+        error.code === "email_not_confirmed"
+          ? "Bevestig eerst je e-mailadres via de link in je e-mail."
+          : "Ongeldige inloggegevens."
+      );
       setLoading(false);
       return;
     }
@@ -39,35 +42,53 @@ export default function AdminLoginForm() {
     setError(null);
     setMessage(null);
 
-    if (!username.trim() || username.length > 16) {
-      setError("Gebruikersnaam is verplicht en mag maximaal 16 tekens zijn.");
-      setLoading(false);
-      return;
-    }
+    // A database trigger (handle_new_user) creates the profile from this username.
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { username } },
+    });
 
-    const { data, error } = await supabase.auth.signUp({ email, password });
-
+    setLoading(false);
     if (error) {
-      setError(error.message);
-      setLoading(false);
+      // The profile trigger fails on a duplicate username; Supabase only reports a database error.
+      setError(
+        error.message.includes("Database error")
+          ? "Account aanmaken is mislukt. Mogelijk is deze gebruikersnaam al in gebruik; probeer een andere."
+          : error.message
+      );
       return;
     }
 
-    if (data.user) {
-      const { error: profileError } = await supabase
-        .from(DB.TABLES.PROFILES)
-        .insert({ id: data.user.id, username, role: DB.ROLES.DEFAULT });
-
-      if (profileError) {
-        setError(profileError.message);
-        setLoading(false);
-        return;
-      }
+    if (data.session) {
+      router.refresh();
+      return;
     }
 
-    setMessage("Account aangemaakt! Je kunt nu inloggen.");
+    setMessage("Account aangemaakt! Bevestig je e-mailadres via de link in je e-mail, daarna kun je inloggen.");
     setMode("login");
     setPassword("");
+  }
+
+  async function handleForgotPassword(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    setMessage(null);
+
+    const { error } = await sendPasswordResetEmail(email);
+
+    if (error) {
+      console.error("Password reset email failed:", error.code, error.message);
+      setError(
+        error.code === "over_email_send_rate_limit"
+          ? "Er zijn te veel e-mails verstuurd. Probeer het later opnieuw."
+          : "De e-mail kon niet worden verstuurd. Probeer het later opnieuw."
+      );
+    } else {
+      // Supabase also reports success for unknown addresses, so don't claim the account exists.
+      setMessage("Als dit e-mailadres bij ons bekend is, ontvang je een link om je wachtwoord te resetten.");
+    }
     setLoading(false);
   }
 
@@ -85,7 +106,7 @@ export default function AdminLoginForm() {
         </div>
 
         <h1 className="text-xl font-bold text-gray-800 text-center mb-1">
-          {mode === "login" ? "Admin inloggen" : "Account aanmaken"}
+          {mode === "login" ? "Admin inloggen" : mode === "register" ? "Account aanmaken" : "Wachtwoord vergeten"}
         </h1>
         <p className="text-sm text-gray-400 text-center mb-6">Alleen voor beheerders</p>
 
@@ -129,41 +150,56 @@ export default function AdminLoginForm() {
               <LogIn size={16} />
               {loading ? "Bezig..." : "Inloggen"}
             </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMode("forgot");
+                setError(null);
+                setMessage(null);
+              }}
+              className="w-full text-center text-xs text-gray-500 hover:text-[#2454a3]"
+            >
+              Wachtwoord vergeten?
+            </button>
           </form>
-        ) : (
+        ) : mode === "register" ? (
           <form onSubmit={handleRegister} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">Gebruikersnaam</label>
+              <label htmlFor="register-username" className="block text-xs font-semibold text-gray-600 mb-1">Gebruikersnaam</label>
               <input
-                type="text"
+                id="register-username"
                 required
+                type="text"
                 maxLength={16}
+                pattern="[a-zA-Z0-9_]{3,16}"
+                title="3 tot 16 tekens: letters, cijfers of _"
                 value={username}
                 onChange={e => setUsername(e.target.value)}
                 className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-                placeholder="Gebruikersnaam"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">E-mailadres</label>
+              <label htmlFor="register-email" className="block text-xs font-semibold text-gray-600 mb-1">E-mailadres</label>
               <input
-                type="email"
+                id="register-email"
                 required
+                type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-                placeholder="admin@voorbeeld.nl"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">Wachtwoord</label>
+              <label htmlFor="register-password" className="block text-xs font-semibold text-gray-600 mb-1">Wachtwoord</label>
               <input
-                type="password"
+                id="register-password"
                 required
+                type="password"
+                autoComplete="new-password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-                placeholder="••••••••"
               />
             </div>
 
@@ -180,6 +216,37 @@ export default function AdminLoginForm() {
               {loading ? "Bezig..." : "Account aanmaken"}
             </button>
           </form>
+        ) : (
+          <form onSubmit={handleForgotPassword} className="space-y-4">
+            <div>
+              <label htmlFor="reset-email" className="block text-xs font-semibold text-gray-600 mb-1">E-mailadres</label>
+              <input
+                id="reset-email"
+                type="email"
+                required
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                placeholder="admin@voorbeeld.nl"
+              />
+            </div>
+
+            {error && (
+              <p className="text-sm text-red-500 text-center">{error}</p>
+            )}
+            {message && (
+              <p className="text-sm text-green-600 text-center">{message}</p>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full flex items-center justify-center gap-2 py-2.5 bg-[#2454a3] hover:bg-[#1d4490] text-white font-bold rounded-xl transition disabled:opacity-60"
+            >
+              <Mail size={16} />
+              {loading ? "Bezig..." : "Resetlink versturen"}
+            </button>
+          </form>
         )}
 
         <button
@@ -191,9 +258,7 @@ export default function AdminLoginForm() {
           }}
           className="w-full text-center text-xs text-gray-500 hover:text-[#2454a3] mt-4"
         >
-          {mode === "login"
-            ? "Nog geen account? Registreer je hier"
-            : "Heb je al een account? Log hier in"}
+          {mode === "login" ? "Nog geen account? Registreer je hier" : "Terug naar inloggen"}
         </button>
       </div>
     </div>

@@ -27,35 +27,47 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Reset links sent from the Supabase dashboard land on the site URL.
+    const { hash, pathname } = window.location;
+    if (pathname !== "/reset-password" && new URLSearchParams(hash.slice(1)).get("type") === "recovery") {
+      window.location.replace(`/reset-password${hash}`);
+    }
+  }, []);
+
+  useEffect(() => {
+    let profileUserId: string | null = null;
+
     const fetchProfile = async (userId: string) => {
       const { data, error } = await supabase
         .from(DB.TABLES.PROFILES)
         .select("username, avatar_url, role")
         .eq("id", userId)
         .single();
+      if (profileUserId !== userId) return; // logged out or switched account meanwhile
       if (!error && data) setProfile(data);
+      else profileUserId = null; // retry on the next auth event
       setLoading(false);
     };
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      const currentUser = session?.user ?? null;
-      setUser(currentUser);
-      if (currentUser) {
-        fetchProfile(currentUser.id);
-      } else {
-        setLoading(false);
-      }
-    });
-
+    // Also fires once with the initial session.
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       const currentUser = session?.user ?? null;
       setUser(currentUser);
-      if (currentUser) {
-        fetchProfile(currentUser.id);
-      } else {
+
+      if (!currentUser) {
+        profileUserId = null;
         setProfile(null);
         setLoading(false);
+        return;
       }
+
+      // Token refreshes keep the same user: don't show the loading state again for those.
+      if (currentUser.id === profileUserId) return;
+
+      profileUserId = currentUser.id;
+      setProfile(null);
+      setLoading(true);
+      fetchProfile(currentUser.id);
     });
 
     return () => subscription.unsubscribe();

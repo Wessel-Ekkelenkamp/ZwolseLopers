@@ -7,11 +7,15 @@ import ImageCarousel from "./ImageCarousel";
 import { PostCardProps } from "../../types/PostCardProps";
 import { Calendar, Clock, MapPin, Ruler } from "lucide-react";
 
+// Fixed time zone, so the server and every visitor render the same date.
+const TIME_ZONE = "Europe/Amsterdam";
+
 function formatEventDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("nl-NL", {
     weekday: "long",
     day: "numeric",
     month: "long",
+    timeZone: TIME_ZONE,
   });
 }
 
@@ -21,6 +25,7 @@ export default function PostCard({ post, clickable = false }: PostCardProps) {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: TIME_ZONE,
   });
 
   const cardContent = (
@@ -52,7 +57,7 @@ export default function PostCard({ post, clickable = false }: PostCardProps) {
             </span>
           </div>
 
-          {/* HTML content preview */}
+          {/* HTML content preview (pages pass it through sanitizePostPreview first) */}
           {post.content && (
             <div className="relative overflow-hidden" style={{ maxHeight: '9rem' }}>
               <div
